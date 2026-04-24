@@ -1,0 +1,134 @@
+// ─── Comprehensive Feature Test ───────────────────────────────────────────────
+
+// Ternary operator
+const score: number = 85
+const grade: string = score >= 90 ? "A" : score >= 80 ? "B" : "C"
+console.log(`Grade: ${grade}`)
+
+// Logical operators
+const username: string = ""
+const displayName: string = username || "Anonymous"
+console.log(`Display: ${displayName}`)
+
+const value: number = 42
+console.log(value > 0 && value < 100)
+
+// Nullish coalescing
+const config: any = null
+const timeout: number = config ?? 3000
+console.log(`Timeout: ${timeout}`)
+
+// Switch statement
+function getDayType(day: string): string {
+  let result: string = "weekday"
+  switch (day) {
+    case "Saturday":
+    case "Sunday":
+      result = "weekend"
+      break
+    default:
+      result = "weekday"
+  }
+  return result
+}
+
+console.log(`Saturday is ${getDayType("Saturday")}`)
+console.log(`Monday is ${getDayType("Monday")}`)
+
+// For loop with range
+for (let i = 0; i < 5; i++) {
+  console.log(`  i = ${i}`)
+}
+
+// For...in loop
+const obj = { x: 1, y: 2, z: 3 }
+for (const key in obj) {
+  console.log(`  key: ${key}`)
+}
+
+// Array operations
+const items: string[] = ["apple", "banana", "cherry", "date"]
+const upperItems = items.map(item => item.toUpperCase())
+console.log(`Upper: ${upperItems}`)
+
+const longItems = items.filter(item => item.length > 5)
+console.log(`Long: ${longItems}`)
+
+const hasBanana = items.some(item => item === "banana")
+console.log(`Has banana: ${hasBanana}`)
+
+const allLong = items.every(item => item.length > 3)
+console.log(`All > 3 chars: ${allLong}`)
+
+const found = items.find(item => item.startsWith("c"))
+console.log(`Found: ${found}`)
+
+console.log(`Includes apple: ${items.includes("apple")}`)
+console.log(`Index of banana: ${items.indexOf("banana")}`)
+
+// Spread operator
+const arr1: number[] = [1, 2, 3]
+const arr2: number[] = [4, 5, 6]
+const combined: number[] = [...arr1, ...arr2]
+console.log(`Combined: ${combined}`)
+
+// Typeof
+console.log(`Type of 42: ${typeof 42}`)
+console.log(`Type of "hello": ${typeof "hello"}`)
+
+// String methods
+const text: string = "Hello, TypeScript!"
+console.log(`Upper: ${text.toUpperCase()}`)
+console.log(`Lower: ${text.toLowerCase()}`)
+console.log(`Trim: ${text.trim()}`)
+console.log(`Starts with Hello: ${text.startsWith("Hello")}`)
+console.log(`Ends with !: ${text.endsWith("!")}`)
+console.log(`Contains Type: ${text.includes("Type")}`)
+console.log(`Replace: ${text.replace("TypeScript", "Python")}`)
+console.log(`Split: ${text.split(", ")}`)
+console.log(`Substring: ${text.substring(0, 5)}`)
+
+// Object static methods
+const person = { name: "Alice", age: 30 }
+console.log(`Keys: ${Object.keys(person)}`)
+console.log(`Values: ${Object.values(person)}`)
+
+// Math operations
+console.log(`Abs(-5): ${Math.abs(-5)}`)
+console.log(`Max(1, 2, 3): ${Math.max(1, 2, 3)}`)
+console.log(`Min(1, 2, 3): ${Math.min(1, 2, 3)}`)
+console.log(`Pow(2, 10): ${Math.pow(2, 10)}`)
+console.log(`Sqrt(144): ${Math.sqrt(144)}`)
+
+// Enum with values
+enum Status {
+  Active = 1,
+  Inactive = 0,
+  Pending = 2
+}
+
+const currentStatus: Status = Status.Active
+console.log(`Status: ${currentStatus}`)
+
+// Async function
+async function delay(ms: number): Promise<void> {
+  console.log(`Waiting ${ms}ms...`)
+}
+
+// Class with inheritance and static
+class Counter {
+  static count: number = 0
+  
+  constructor() {
+    Counter.count += 1
+  }
+  
+  static getCount(): number {
+    return Counter.count
+  }
+}
+
+const c1 = new Counter()
+const c2 = new Counter()
+const c3 = new Counter()
+console.log(`Counter: ${Counter.getCount()}`)

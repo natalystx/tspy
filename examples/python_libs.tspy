@@ -1,0 +1,53 @@
+// ─── Native Python Library Usage ─────────────────────────────────────────────
+
+// Import Python libraries using TypeScript syntax!
+import * as json from "json"
+import * as os from "os"
+import * as sys from "sys"
+import * as math from "math"
+import * as random from "random"
+import * as datetime from "datetime"
+import * as re from "re"
+import * as collections from "collections"
+import * as itertools from "itertools"
+
+// ─── json ─────────────────────────────────────────────────────────────────────
+const data = { name: "Alice", age: 30, hobbies: ["reading", "coding"] }
+const jsonString = json.dumps(data)
+console.log(`JSON: ${jsonString}`)
+
+const parsed = json.loads(jsonString)
+console.log(`Parsed name: ${parsed.name}`)
+
+// ─── os ───────────────────────────────────────────────────────────────────────
+console.log(`Current dir: ${os.getcwd()}`)
+console.log(`Platform: ${os.name}`)
+
+// ─── math ─────────────────────────────────────────────────────────────────────
+console.log(`Pi: ${math.pi}`)
+console.log(`Sqrt of 16: ${math.sqrt(16)}`)
+console.log(`Ceil 4.2: ${math.ceil(4.2)}`)
+console.log(`Floor 4.8: ${math.floor(4.8)}`)
+
+// ─── random ───────────────────────────────────────────────────────────────────
+console.log(`Random: ${random.random()}`)
+console.log(`Randint 1-10: ${random.randint(1, 10)}`)
+
+// ─── datetime ──────────────────────────────────────────────────────────────────
+const now = datetime.datetime.now()
+console.log(`Now: ${now}`)
+
+// ─── re (regex) ───────────────────────────────────────────────────────────────
+const pattern = re.compile("\\d+")
+const match = pattern.search("abc123def")
+if (match) {
+  console.log(`Found number: ${match.group()}`)
+}
+
+// ─── collections ───────────────────────────────────────────────────────────────
+const counter = collections.Counter("hello world")
+console.log(`Letter counts: ${counter}`)
+
+// ─── itertools ────────────────────────────────────────────────────────────────
+const combo = itertools.combinations([1, 2, 3, 4], 2)
+console.log(`Combinations: ${combo}`)

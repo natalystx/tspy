@@ -1,0 +1,112 @@
+// ─── Basic Variables & Types ──────────────────────────────────────────────────
+const name: string = "World"
+const age: number = 30
+const active: boolean = true
+const nothing: null = null
+
+console.log(`Hello, ${name}! You are ${age} years old.`)
+console.log(`Active: ${active}`)
+console.log(`Nothing: ${nothing}`)
+
+// ─── Functions ────────────────────────────────────────────────────────────────
+function greet(person: string, time: string = "day"): string {
+  return `Good ${time}, ${person}!`
+}
+
+console.log(greet("Alice"))
+console.log(greet("Bob", "evening"))
+
+// ─── Arrow Functions ──────────────────────────────────────────────────────────
+const double = (x: number): number => x * 2
+const add = (a: number, b: number): number => a + b
+
+console.log(`Double 5: ${double(5)}`)
+console.log(`3 + 4 = ${add(3, 4)}`)
+
+// ─── Arrays & Methods ────────────────────────────────────────────────────────
+const numbers: number[] = [1, 2, 3, 4, 5]
+
+const doubled = numbers.map(x => x * 2)
+const evens = numbers.filter(x => x % 2 === 0)
+const sum = numbers.reduce((acc, x) => acc + x, 0)
+
+console.log(`Doubled: ${doubled}`)
+console.log(`Evens: ${evens}`)
+console.log(`Sum: ${sum}`)
+
+// ─── Objects ──────────────────────────────────────────────────────────────────
+const person = {
+  name: "Alice",
+  age: 30,
+  city: "NYC"
+}
+
+console.log(`${person.name} is ${person.age} and lives in ${person.city}`)
+
+// ─── Control Flow ─────────────────────────────────────────────────────────────
+function classify(n: number): string {
+  if (n > 0) {
+    return "positive"
+  } else if (n < 0) {
+    return "negative"
+  } else {
+    return "zero"
+  }
+}
+
+console.log(`5 is ${classify(5)}`)
+console.log(`-3 is ${classify(-3)}`)
+console.log(`0 is ${classify(0)}`)
+
+// ─── Loops ────────────────────────────────────────────────────────────────────
+for (const num of numbers) {
+  console.log(`  num: ${num}`)
+}
+
+// ─── Classes ──────────────────────────────────────────────────────────────────
+class Animal {
+  name: string
+  sound: string
+
+  constructor(name: string, sound: string) {
+    this.name = name
+    this.sound = sound
+  }
+
+  speak(): string {
+    return `${this.name} says ${this.sound}!`
+  }
+}
+
+class Dog extends Animal {
+  breed: string
+
+  constructor(name: string, breed: string) {
+    super(name, "Woof")
+    this.breed = breed
+  }
+
+  fetch(item: string): string {
+    return `${this.name} fetches the ${item}`
+  }
+}
+
+const dog = new Dog("Rex", "Labrador")
+console.log(dog.speak())
+console.log(dog.fetch("ball"))
+
+// ─── Try/Catch ────────────────────────────────────────────────────────────────
+try {
+  const result = 10 / 0
+  console.log(`Result: ${result}`)
+} catch (e) {
+  console.log(`Error: ${e}`)
+} finally {
+  console.log("Done with division")
+}
+
+// ─── String Methods ───────────────────────────────────────────────────────────
+const greeting: string = "  Hello, World!  "
+console.log(greeting.trim())
+console.log(greeting.toUpperCase())
+console.log(greeting.toLowerCase())

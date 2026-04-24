@@ -1,0 +1,27 @@
+{
+  "name": "ts-py",
+  "version": "0.1.0",
+  "description": "TypeScript syntax → Python transpiler with native Python library support",
+  "module": "src/index.ts",
+  "type": "module",
+  "bin": {
+    "tspy": "dist/tspy"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "scripts": {
+    "start": "bun run src/cli.ts",
+    "compile": "bun run src/cli.ts compile",
+    "run": "bun run src/cli.ts run",
+    "print": "bun run src/cli.ts print",
+    "build": "bun build src/cli.ts --compile --outfile dist/tspy",
+    "build:lib": "bun build src/index.ts --outdir dist --target=bun",
+    "clean": "rm -rf dist",
+    "test": "bun test",
+    "tspy": "dist/tspy"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}

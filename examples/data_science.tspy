@@ -1,0 +1,81 @@
+// ─── Data Science with Pandas & NumPy ────────────────────────────────────────
+
+// Import Python data science libraries natively!
+import * as pd from "pandas"
+import * as np from "numpy"
+import * as json from "json"
+
+// ─── NumPy Arrays ─────────────────────────────────────────────────────────────
+const arr = np.array([1, 2, 3, 4, 5])
+console.log(`Array: ${arr}`)
+console.log(`Mean: ${arr.mean()}`)
+console.log(`Std: ${arr.std()}`)
+
+const matrix = np.array([[1, 2], [3, 4]])
+console.log(`Matrix:\n${matrix}`)
+console.log(`Determinant: ${np.linalg.det(matrix)}`)
+
+// ─── Pandas DataFrame ────────────────────────────────────────────────────────
+const df = pd.DataFrame({
+  name: ["Alice", "Bob", "Charlie"],
+  age: [25, 30, 35],
+  city: ["NYC", "LA", "Chicago"]
+})
+
+console.log(`DataFrame:\n${df}`)
+console.log(`Head:\n${df.head()}`)
+console.log(`Describe:\n${df.describe()}`)
+console.log(`Mean age: ${df.age.mean()}`)
+
+// ─── Data Processing Pipeline ────────────────────────────────────────────────
+function processCSV(path: string): string {
+  const data = pd.read_csv(path)
+  const cleaned = data.dropna()
+  const summary = cleaned.describe()
+  return summary.to_string()
+}
+
+// ─── Async/Await ─────────────────────────────────────────────────────────────
+async function fetchData(url: string): Promise<string> {
+  const response = await fetch(url)
+  const data = await response.json()
+  return json.dumps(data)
+}
+
+// ─── Class-based ML Pipeline ─────────────────────────────────────────────────
+class DataPipeline {
+  data: any
+  model: any
+
+  constructor() {
+    this.data = null
+    this.model = null
+  }
+
+  load(path: string): void {
+    this.data = pd.read_csv(path)
+    console.log(`Loaded ${this.data.shape[0]} rows`)
+  }
+
+  preprocess(): void {
+    this.data = this.data.dropna()
+    this.data = this.data.drop_duplicates()
+    console.log(`After cleaning: ${this.data.shape[0]} rows`)
+  }
+
+  split(testSize: number = 0.2): any {
+    const train = this.data.sample(frac=1 - testSize)
+    const test = this.data.drop(train.index)
+    return { train, test }
+  }
+}
+
+// ─── Enum ─────────────────────────────────────────────────────────────────────
+enum ModelType {
+  LinearRegression,
+  RandomForest,
+  NeuralNetwork
+}
+
+const selectedModel: ModelType = ModelType.RandomForest
+console.log(`Selected model: ${selectedModel}`)
